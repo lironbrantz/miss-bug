@@ -21,13 +21,6 @@
     "createdAt": 1542307359454
   },
   {
-    "_id": "b104",
-    "title": "Cannot delete a user",
-    "description": "Delete button returns an error",
-    "severity": 4,
-    "createdAt": 1542407359454
-  },
-  {
     "_id": "b105",
     "title": "Search not working",
     "description": "Search returns incorrect results",
@@ -60,6 +53,13 @@
     "title": "Test",
     "severity": 3,
     "createdAt": 1797501847149,
+    "description": "Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+  },
+  {
+    "_id": "qtU3k",
+    "title": "Bug 1797504740082",
+    "severity": 3,
+    "createdAt": 1797504742417,
     "description": "Lorem ipsum dolor sit amet consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
   }
 ]
