@@ -6,7 +6,8 @@ const bugs = utilService.readJsonFile('data/bug.json')
 export const bugService = {
     query,
     save,
-    getById
+    getById,
+    remove
 }
 
 
@@ -31,6 +32,13 @@ function getById(bugId) {
  const bug = bugs.find(bug => bug._id === bugId)
  if (!bug) return Promise.reject('Bug not found')
     else return Promise.resolve(bug)
+}
+
+function remove(bugId) { 
+    const idx = bugs.findIndex(bug => bug._id === bugId)
+    if (idx === -1) return Promise.reject('Bug not found')
+    bugs.splice(idx, 1)
+    return _saveBugsToFile()
 }
 
 function _saveBugsToFile() {
