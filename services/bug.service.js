@@ -3,6 +3,7 @@ import { utilService } from './util.service.js'
 
 const bugs = utilService.readJsonFile('data/bug.json')
 
+
 export const bugService = {
     query,
     save,
@@ -11,8 +12,16 @@ export const bugService = {
 }
 
 
-function query() {
-    return Promise.resolve(bugs)
+function query(filterBy) {
+    let filteredBugs = [...bugs]
+    if (filterBy.txt) {
+        const regex = new RegExp(filterBy.txt, 'i')
+        filteredBugs = filteredBugs.filter(bug => regex.test(bug.title))
+    }
+    if (filterBy.minSeverity) {
+        filteredBugs = filteredBugs.filter(bug => bug.severity >= filterBy.minSeverity)
+    }
+     return Promise.resolve(filteredBugs)
 }
 
 function save(bugToSave) {
@@ -29,12 +38,12 @@ function save(bugToSave) {
 }
 
 function getById(bugId) {
- const bug = bugs.find(bug => bug._id === bugId)
- if (!bug) return Promise.reject('Bug not found')
+    const bug = bugs.find(bug => bug._id === bugId)
+    if (!bug) return Promise.reject('Bug not found')
     else return Promise.resolve(bug)
 }
 
-function remove(bugId) { 
+function remove(bugId) {
     const idx = bugs.findIndex(bug => bug._id === bugId)
     if (idx === -1) return Promise.reject('Bug not found')
     bugs.splice(idx, 1)
