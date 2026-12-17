@@ -1,8 +1,10 @@
 import express from 'express'
+import cookieParser from 'cookie-parser'
 import { bugService } from './services/bug.service.js'
 
 const app = express()
 
+app.use(cookieParser())
 app.use(express.static('public'))
 
 app.get('/api/bug', (req, res) => {
@@ -23,9 +25,18 @@ app.get('/api/bug/save', (req, res) => {
 
 app.get('/api/bug/:bugId', (req, res) => {
     const { bugId } = req.params
+    let viewedBugs = req.cookies.visitedBugs || []
+    if (!viewedBugs.includes(bugId)) viewedBugs.push(bugId)
+    if (viewedBugs.length > 3) return res.status(401).send('Wait for a bit')
     bugService.getById(bugId)
-        .then(bug => res.send(bug))
-        .catch(err => res.status(404).send('Bug not found'))
+        .then(bug => {
+            res.cookie('visitedBugs', viewedBugs, { maxAge: 1000 * 7 })
+            res.send(bug)
+        })
+        .catch(err => {
+            console.log('Error:', err)
+            res.status(401).send('Cannot get bug')
+        })
 })
 
 app.get('/api/bug/:bugId/remove', (req, res) => {
