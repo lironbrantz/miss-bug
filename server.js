@@ -8,4 +8,19 @@ app.get('/api/bug', (req, res) => {
         .then(bugs => res.send(bugs))
 })
 
+app.get('/api/bug/save', (req, res) => {
+    const bugToSave = {
+        _id: req.query._id,
+        title: req.query.title,
+        severity: +req.query.severity
+    }
+    bugService.save(bugToSave)
+        .then(savedBug => res.send(savedBug))
+        .catch(err => res.status(500).send('Error saving bug'))
+})
+
+app.get('/api/bug/:bugId', (req, res) => {
+
+})
+
 app.listen(3030, () => console.log('Server ready at port 3030'))
