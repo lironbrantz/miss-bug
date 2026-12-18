@@ -10,7 +10,7 @@ export const bugService = {
 }
 
 function query(filterBy = {}) {
-return axios.get(BASE_URL, { params: filterBy }).then(res => res.data)
+    return axios.get(BASE_URL, { params: filterBy }).then(res => res.data)
 }
 
 function getById(bugId) {
@@ -18,13 +18,14 @@ function getById(bugId) {
 }
 
 function remove(bugId) {
-    return axios.get(BASE_URL + bugId + ('/remove')).then(res => res.data)
+    return axios.delete(BASE_URL + bugId).then(res => res.data)
 }
 
 function save(bug) {
-    const url = BASE_URL + `save?createdAt=${bug.createdAt}&title=${bug.title}&severity=${bug.severity}&_id=${bug._id || ''}`
-
-    return axios.get(url).then(res => res.data)
+    if (bug._id) return axios.put(BASE_URL, bug).then(res => res.data)
+    else
+        return axios.post(BASE_URL, bug)
+            .then(res => res.data)
 }
 
 function getDefaultFilter() {
