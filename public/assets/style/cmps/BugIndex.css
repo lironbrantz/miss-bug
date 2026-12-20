@@ -6,3 +6,39 @@
     padding-block: 1em;
     border-block-end: 1px solid lightgray;
 }
+
+.bug-index .labels-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5em;
+    padding-block: 1em;
+}
+
+.labels-filter label {
+    display: flex;
+    align-items: center;
+    gap: .4em;
+
+    padding: .4em .7em;
+    border: 1px solid var(--gray2);
+    border-radius: .3em;
+    background-color: #f5f5f5;
+    cursor: pointer;
+}
+
+.labels-filter input {
+    accent-color: var(--bg1);
+}
+
+.bug-index .pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1em;
+    margin-block: 1.5em;
+}
+
+.pagination button:disabled {
+    opacity: .4;
+    cursor: default;
+}

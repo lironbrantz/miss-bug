@@ -6,11 +6,14 @@ export const bugService = {
     getById,
     save,
     remove,
-    getDefaultFilter
+    getDefaultFilter,
+    getDefaultSortBy
+
 }
 
-function query(filterBy = {}) {
-    return axios.get(BASE_URL, { params: filterBy }).then(res => res.data)
+function query(filterBy = {}, sortBy = {}) {
+    const filterAndSort = { ...filterBy, sortBy }
+    return axios.get(BASE_URL, { params: filterAndSort }).then(res => res.data)
 }
 
 function getById(bugId) {
@@ -29,5 +32,17 @@ function save(bug) {
 }
 
 function getDefaultFilter() {
-    return { txt: '', minSeverity: 0 }
+    return {
+        txt: '',
+        minSeverity: '',
+        labels: '',
+        pageIdx: 0
+    }
+}
+
+function getDefaultSortBy() {
+    return {
+        type: '',
+        desc: 1
+    }
 }

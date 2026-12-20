@@ -1,0 +1,22 @@
+.bug-sorting {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+
+.bug-sorting select {
+    padding: .5em;
+    border: 1px solid var(--gray2);
+    border-radius: .3em;
+}
+
+.bug-sorting label {
+    display: flex;
+    align-items: center;
+    gap: .4em;
+    cursor: pointer;
+}
+
+.bug-sorting input {
+    accent-color: var(--bg1);
+}

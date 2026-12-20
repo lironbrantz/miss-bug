@@ -8,14 +8,18 @@ const app = express()
 app.use(cookieParser())
 app.use(express.static('public'))
 app.use(express.json())
+app.set('query parser', 'extended')
 
 app.get('/api/bug', (req, res) => {
     const filterBy = {
         txt: req.query.txt || '',
-        minSeverity: +req.query.minSeverity || 0
+        minSeverity: +req.query.minSeverity || 0,
+        labels: req.query.labels || '',
+        sortBy: req.query.sortBy ? JSON.parse(req.query.sortBy) : {}
     }
-    bugService.query(filterBy)
-        .then(bugs => res.send(bugs))
+    if (req.query.pageIdx || req.query.pageIdx === 0)
+        bugService.query(filterBy)
+            .then(bugs => res.send(bugs))
 })
 
 app.get('/api/bug/:bugId', (req, res) => {
