@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "u201",
+    "fullname": "Daniel Bar",
+    "username": "daniel",
+    "password": "daniel123"
+  },
+  {
+    "_id": "u202",
+    "fullname": "Maya Tal",
+    "username": "maya",
+    "password": "maya123"
+  },
+  {
+    "_id": "u203",
+    "fullname": "Noam Shalev",
+    "username": "noam",
+    "password": "noam123"
+  },
+  {
+    "_id": "u204",
+    "fullname": "Yael Ron",
+    "username": "yael",
+    "password": "yael123"
+  },
+  {
+    "_id": "u205",
+    "fullname": "Amir Erez",
+    "username": "amir",
+    "password": "amir123"
+  }
+]
