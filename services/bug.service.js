@@ -75,7 +75,7 @@ function save(bugToSave, loggedinUser) {
         if (idx === -1)
             return Promise.reject('Bug not found')
 
-        if (!loggedinUser || bugs[idx].creator._id !== loggedinUser._id)
+        if (!loggedinUser || (bugs[idx].creator._id !== loggedinUser._id && !loggedinUser.isAdmin))
             return Promise.reject('Not authorized to update bug')
 
         bugs[idx].severity = bugToSave.severity
@@ -90,7 +90,8 @@ function save(bugToSave, loggedinUser) {
         bugs.push(bugToSave)
     }
 
-    return _saveBugsToFile().then(() => bugToSave)
+    return _saveBugsToFile()
+        .then(() => bugToSave)
 }
 
 function remove(bugId, loggedinUser) {
@@ -99,7 +100,7 @@ function remove(bugId, loggedinUser) {
     if (idx === -1)
         return Promise.reject('Bug not found')
 
-    if (!loggedinUser || bugs[idx].creator._id !== loggedinUser._id)
+    if (!loggedinUser || (bugs[idx].creator._id !== loggedinUser._id && !loggedinUser.isAdmin))
         return Promise.reject('Not authorized to remove bug')
 
     bugs.splice(idx, 1)

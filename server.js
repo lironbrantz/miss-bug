@@ -91,15 +91,48 @@ app.delete('/api/bug/:bugId', (req, res) => {
 // User API
 
 app.get('/api/user', (req, res) => {
+    const loginToken = req.cookies.loginToken
+    const loggedinUser = userService.validateToken(loginToken)
+
+    if (!loggedinUser || !loggedinUser.isAdmin)
+        return res.status(403).send('Not authorized to get users')
+
     userService.query()
-        .then(users => {
-            res.send(users)
-        })
+        .then(users => res.send(users))
         .catch(err => {
             loggerService.error('Cannot get users', err)
             res.status(500).send('Cannot get users')
         })
 })
+
+app.get('/api/user/:userId', (req, res) => {
+    const { userId } = req.params
+
+    userService.getById(userId)
+        .then(miniUser => res.send(miniUser))
+        .catch(err => {
+            loggerService.error('Cannot get user', err)
+            res.status(404).send('Cannot get user')
+        })
+})
+
+app.delete('/api/user/:userId', (req, res) => {
+    const loginToken = req.cookies.loginToken
+    const loggedinUser = userService.validateToken(loginToken)
+
+    if (!loggedinUser || !loggedinUser.isAdmin)
+        return res.status(403).send('Not authorized to remove user')
+
+    const { userId } = req.params
+
+    userService.remove(userId)
+        .then(() => res.send('User removed'))
+        .catch(err => {
+            loggerService.error('Cannot remove user', err)
+            res.status(400).send('Cannot remove user')
+        })
+})
+
 
 // Auth API
 
@@ -135,4 +168,5 @@ app.post('/api/auth/logout', (req, res) => {
     res.clearCookie('loginToken')
     res.send('Logged out')
 })
+
 app.listen(3030, () => loggerService.info('Server ready at port 3030'))

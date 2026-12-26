@@ -6,7 +6,9 @@ export const userService = {
     query,
     signup,
     login,
-    logout
+    logout,
+    getById,
+    remove
 }
 
 function query() {
@@ -31,4 +33,11 @@ function logout() {
     return axios
         .post(AUTH_BASE_URL + 'logout')
         .then(res => res.data)
+}
+
+function getById(userId) {
+    return axios.get(BASE_URL + userId).then(res => res.data)
+}
+function remove(userId) {
+    return axios.delete(BASE_URL + userId).then(res => res.data)
 }

@@ -10,7 +10,9 @@ export const userService = {
     signup,
     checkLogin,
     getLoginToken,
-    validateToken
+    validateToken,
+    getById,
+    remove
 }
 
 function query() {
@@ -70,6 +72,32 @@ function getLoginToken(miniUser) {
     const token = cryptr.encrypt(userStr)
 
     return token
+}
+
+function getById(userId) {
+    const user = users.find(user => user._id === userId)
+
+    if (!user)
+        return Promise.reject('User not found')
+
+    const miniUser = {
+        _id: user._id,
+        fullname: user.fullname,
+        username: user.username
+    }
+
+    return Promise.resolve(miniUser)
+}
+
+function remove(userId) {
+    const idx = users.findIndex(user => user._id === userId)
+
+    if (idx === -1)
+        return Promise.reject('User not found')
+
+    users.splice(idx, 1)
+
+    return _saveUsersToFile()
 }
 
 function _saveUsersToFile() {
