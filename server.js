@@ -16,7 +16,8 @@ app.get('/api/bug', (req, res) => {
         txt: req.query.txt || '',
         minSeverity: +req.query.minSeverity || 0,
         labels: req.query.labels || '',
-        sortBy: req.query.sortBy ? JSON.parse(req.query.sortBy) : {}
+        sortBy: req.query.sortBy ? JSON.parse(req.query.sortBy) : {},
+        userId: req.query.userId
     }
     if (req.query.pageIdx || req.query.pageIdx === 0)
         bugService.query(filterBy)

@@ -35,7 +35,11 @@ function query(filterBy) {
             labelsToFilter.every(label => bug.labels.includes(label))
         )
     }
-
+    if (filterBy.userId) {
+        filteredBugs = filteredBugs.filter(
+            bug => bug.creator._id === filterBy.userId
+        )
+    }
     const sortBy = filterBy.sortBy
 
     if (sortBy.type === 'severity') {
