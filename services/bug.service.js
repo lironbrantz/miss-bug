@@ -61,10 +61,26 @@ function query(filterBy) {
     })
 }
 
-function save(bugToSave) {
+function getById(bugId) {
+    const bug = bugs.find(bug => bug._id === bugId)
+
+    if (!bug) return Promise.reject('Bug not found')
+    else return Promise.resolve(bug)
+}
+
+function save(bugToSave, loggedinUser) {
     if (bugToSave._id) {
         const idx = bugs.findIndex(bug => bug._id === bugToSave._id)
-        bugs[idx] = bugToSave
+
+        if (idx === -1)
+            return Promise.reject('Bug not found')
+
+        if (!loggedinUser || bugs[idx].creator._id !== loggedinUser._id)
+            return Promise.reject('Not authorized to update bug')
+
+        bugs[idx].severity = bugToSave.severity
+        bugToSave = bugs[idx]
+
     } else {
         bugToSave._id = utilService.makeId()
         bugToSave.createdAt = Date.now()
@@ -77,17 +93,14 @@ function save(bugToSave) {
     return _saveBugsToFile().then(() => bugToSave)
 }
 
-function getById(bugId) {
-    const bug = bugs.find(bug => bug._id === bugId)
-
-    if (!bug) return Promise.reject('Bug not found')
-    else return Promise.resolve(bug)
-}
-
-function remove(bugId) {
+function remove(bugId, loggedinUser) {
     const idx = bugs.findIndex(bug => bug._id === bugId)
 
-    if (idx === -1) return Promise.reject('Bug not found')
+    if (idx === -1)
+        return Promise.reject('Bug not found')
+
+    if (!loggedinUser || bugs[idx].creator._id !== loggedinUser._id)
+        return Promise.reject('Not authorized to remove bug')
 
     bugs.splice(idx, 1)
 

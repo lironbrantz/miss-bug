@@ -28,5 +28,12 @@
     "fullname": "Amir Erez",
     "username": "amir",
     "password": "amir123"
+  },
+  {
+    "_id": "kH3sc",
+    "fullname": "David Cohen",
+    "username": "david",
+    "password": "david123",
+    "isAdmin": false
   }
 ]
