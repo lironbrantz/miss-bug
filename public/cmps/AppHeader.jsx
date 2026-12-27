@@ -32,6 +32,7 @@ export function AppHeader() {
                 <NavLink to="/bug">Bugs</NavLink>
                 <NavLink to="/about">About</NavLink>
                 {user && <NavLink to="/user">Profile</NavLink>}
+                {user && user.isAdmin && <NavLink to="/admin">Admin</NavLink>}
             </nav>
         </header>
     )

@@ -1,0 +1,45 @@
+.admin-dashboard {
+    max-width: 900px;
+    margin-inline: auto;
+}
+
+.admin-dashboard h2 {
+    margin-block-end: 1rem;
+}
+
+.user-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.user-preview {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+
+    padding: 1rem;
+    background-color: white;
+    border: 1px solid lightgray;
+    border-top: 4px solid var(--bg1);
+    border-radius: .5rem;
+}
+
+.user-preview h3 {
+    color: var(--bg1);
+}
+
+.user-preview p {
+    overflow-wrap: anywhere;
+    font-size: .9rem;
+}
+
+.user-preview button {
+    align-self: flex-start;
+    margin-top: .5rem;
+    background-color: #b91c1c;
+}
+
+.user-preview button:hover {
+    background-color: #991b1b;
+}

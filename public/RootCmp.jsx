@@ -9,6 +9,7 @@ import { BugIndex } from './pages/BugIndex.jsx'
 import { BugDetails } from './pages/BugDetails.jsx'
 import { AboutUs } from './pages/AboutUs.jsx'
 import { UserDetails } from './pages/UserDetails.jsx'
+import { AdminDashboard } from './pages/AdminDashboard.jsx'
 
 export function App() {
     return <Router>
@@ -22,6 +23,7 @@ export function App() {
                     <Route path="/bug/:bugId" element={<BugDetails />} />
                     <Route path="/about" element={<AboutUs />} />
                     <Route path="/user" element={<UserDetails />} />
+                    <Route path="/admin" element={<AdminDashboard />} />
                 </Routes>
             </main>
             <AppFooter />
