@@ -7,7 +7,8 @@ export const bugService = {
     query,
     save,
     getById,
-    remove
+    remove,
+    hasBugs
 }
 
 const PAGE_SIZE = 5
@@ -110,6 +111,14 @@ function remove(bugId, loggedinUser) {
     bugs.splice(idx, 1)
 
     return _saveBugsToFile()
+}
+
+function hasBugs(userId) {
+    const hasBugs = bugs.some(bug => bug.creator._id === userId)
+
+    if (hasBugs) return Promise.reject('Cannot remove user with bugs')
+
+    return Promise.resolve()
 }
 
 function _saveBugsToFile() {

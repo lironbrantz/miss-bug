@@ -130,10 +130,16 @@ app.delete('/api/user/:userId', (req, res) => {
 
     const { userId } = req.params
 
-    userService.remove(userId)
+    bugService.hasBugs(userId)
+        .then(() => userService.remove(userId))
         .then(() => res.send('User removed'))
         .catch(err => {
             loggerService.error('Cannot remove user', err)
+
+            if (err === 'Cannot remove user with bugs') {
+                return res.status(400).send(err)
+            }
+
             res.status(400).send('Cannot remove user')
         })
 })
