@@ -26,7 +26,7 @@ export function App() {
                     <Route path="/bug" element={<BugIndex user={user} />} />
                     <Route path="/bug/:bugId" element={<BugDetails />} />
                     <Route path="/about" element={<AboutUs />} />
-                    <Route path="/user" element={<UserDetails />} />
+                    <Route path="/user" element={<UserDetails user={user} />} />
                     <Route path="/admin" element={<AdminDashboard />} />
                 </Routes>
             </main>

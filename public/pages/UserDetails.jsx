@@ -1,17 +1,15 @@
 const { useState, useEffect } = React
 
-import { userService } from '../services/user.service.js'
 import { bugService } from '../services/bug.service.js'
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service.js'
 import { BugList } from '../cmps/BugList.jsx'
 
-export function UserDetails() {
-    const user = userService.getLoggedinUser()
+export function UserDetails({ user }) {
     const [bugs, setBugs] = useState([])
 
     useEffect(() => {
         if (user) loadUserBugs()
-    }, [])
+    }, [user])
 
     function loadUserBugs() {
         bugService.query({ userId: user._id })
@@ -48,6 +46,7 @@ export function UserDetails() {
                 bugs={bugs}
                 onRemoveBug={onRemoveBug}
                 onEditBug={onEditBug}
+                user={user}
             />
         </section>
     )

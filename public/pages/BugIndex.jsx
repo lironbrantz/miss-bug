@@ -138,6 +138,7 @@ export function BugIndex({ user }) {
                 bugs={bugs}
                 onRemoveBug={onRemoveBug}
                 onEditBug={onEditBug}
+                user={user}
             />
 
             <section className="pagination">
