@@ -1,15 +1,18 @@
 .bug-preview {
     display: flex;
     flex-direction: column;
-    gap: .6em;
+    gap: .45rem;
+    min-width: 0;
 }
 
 .bug-preview .title {
     font-weight: bold;
-    font-size: 1.1em;
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
 }
 
 .bug-preview span {
-    margin-inline-start: .5em;
+    margin-inline-start: .35rem;
+    font-weight: 600;
     font-size: .9em;
 }

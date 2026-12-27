@@ -1,8 +1,8 @@
 .bug-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 10px;
-
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 195px), 1fr));
+    gap: .85rem;
+    margin-block: 1rem;
     padding: 0;
     list-style: none;
 }
@@ -10,20 +10,33 @@
 .bug-list li {
     display: flex;
     flex-direction: column;
-    gap: 1em;
-
-    padding: .7em;
-    background-color: var(--bg1);
-    border-radius: .2em;
-
+    justify-content: space-between;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1rem;
+    background-color: #087f83;
+    border-radius: .6rem;
     color: whitesmoke;
+    box-shadow: 0 2px 5px #12363815;
 }
 
 .bug-list .actions {
     display: flex;
-    gap: .3em;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .4rem;
 }
 
-.bug-list .actions button:last-child {
+.bug-list .actions button {
+    background-color: #354447;
+    padding: .4rem .6rem;
+    font-size: .85rem;
+}
+
+.bug-list .actions button:not(:disabled):hover {
+    background-color: #233234;
+}
+
+.bug-list .actions button:last-child:not(:first-child) {
     margin-inline-start: auto;
 }

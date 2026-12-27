@@ -1,35 +1,107 @@
-.app-header {
-    padding-block: 1em;
+.app-header.main-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .85rem 1.25rem;
+
+    padding-block: 1rem;
+    padding-inline: max(1rem, calc((100% - 900px) / 2));
     background-color: var(--gray1);
     color: whitesmoke;
-}
-
-.app-header > * {
-    align-items: center;
-    grid-row: 1;
+    box-shadow: 0 2px 6px #00000012;
 }
 
 .app-header h1 {
     margin: 0;
-    justify-self: start;
+    font-size: 1.6rem;
+    white-space: nowrap;
 }
 
 .app-header nav {
     display: flex;
-    gap: 1em;
-    justify-self: end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .app-header nav a {
-    border-block-end: 1px solid transparent;
+    padding-block: .2rem;
+    border-block-end: 2px solid transparent;
+    color: #e8e8e8;
     text-decoration: none;
 }
 
-.app-header nav a:hover {
-    text-decoration: overline;
-}
-
+.app-header nav a:hover,
 .app-header nav a.active {
     color: var(--color3);
-    border-block-end: 1px solid var(--color3);
+    border-block-end-color: var(--color3);
+}
+
+.app-header .login {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .3rem;
+    min-width: 0;
+}
+
+.login-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .45rem;
+}
+
+.login-form input {
+    width: 120px;
+}
+
+.app-header button {
+    background-color: #08777b;
+}
+
+.app-header button:not(:disabled):hover {
+    background-color: #056367;
+}
+
+.app-header .login > button {
+    padding: .1rem 0;
+    background: transparent;
+    color: #f0d477;
+    font-size: .85rem;
+}
+
+.app-header .login > button:hover {
+    background: transparent;
+    text-decoration: underline;
+}
+
+.app-header > div {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .75rem;
+    min-width: 0;
+}
+
+@media (max-width: 600px) {
+    .app-header.main-content {
+        align-items: flex-start;
+        gap: .7rem 1rem;
+    }
+
+    .app-header .login {
+        flex-basis: 100%;
+    }
+
+    .login-form input {
+        flex: 1 1 115px;
+        min-width: 0;
+    }
+
+    .app-header nav {
+        flex-basis: 100%;
+        gap: .8rem;
+    }
 }

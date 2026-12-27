@@ -1,13 +1,39 @@
 .bug-filter {
-    background-color: var(--gray2);
-    padding: 1em;
+    background-color: #fff;
+    border: 1px solid #dce2e3;
+    border-radius: .65rem;
+    padding: 1.15rem 1.25rem;
 }
 
 .bug-filter h2 {
-    margin-bottom: .5em;
+    margin-bottom: .75rem;
+    font-size: 1.35rem;
+}
+
+.bug-filter form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem .75rem;
 }
 
 .bug-filter label {
-    margin-inline-start: 1em;
+    font-size: .95rem;
+    font-weight: 500;
 }
 
+.bug-filter input {
+    width: 165px;
+    flex: 0 1 165px;
+}
+
+@media (max-width: 480px) {
+    .bug-filter form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bug-filter input {
+        width: 100%;
+    }
+}

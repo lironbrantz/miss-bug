@@ -3,9 +3,9 @@
     --max-width: 900px;
 
     display: grid;
-    grid-template-columns: 
-        minmax(var(--min-padding), 1fr) 
-        minmax(auto, var(--max-width))
+    grid-template-columns:
+        minmax(var(--min-padding), 1fr)
+        minmax(0, var(--max-width))
         minmax(var(--min-padding), 1fr);
 }
 
@@ -25,8 +25,19 @@
 
 .app-wrapper main {
     flex-grow: 1;
+    min-width: 0;
 }
 
 .container {
-    padding: 1em;
+    padding: 1.5rem 1rem;
+}
+
+@media (max-width: 600px) {
+    .main-content, .main-content > .full-width {
+        --min-padding: .25rem;
+    }
+
+    .container {
+        padding: 1rem .75rem;
+    }
 }
