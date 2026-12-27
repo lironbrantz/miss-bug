@@ -11,7 +11,8 @@ export const userService = {
     logout,
     getById,
     remove,
-    getLoggedinUser
+    getLoggedinUser,
+    getEmptyCredentials
 }
 
 function query() {
@@ -58,6 +59,14 @@ function getLoggedinUser() {
     return JSON.parse(userJson)
 }
 
+function getEmptyCredentials() {
+    return {
+        username: '',
+        password: '',
+        fullname: '',
+    }
+}
+
 function _setLoggedinUser(user) {
     const userToSave = {
         _id: user._id,
@@ -67,3 +76,5 @@ function _setLoggedinUser(user) {
     sessionStorage.setItem(STORAGE_KEY_LOGGEDIN_USER, JSON.stringify(userToSave))
     return userToSave
 }
+
+

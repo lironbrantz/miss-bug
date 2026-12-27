@@ -19,9 +19,13 @@ app.get('/api/bug', (req, res) => {
         sortBy: req.query.sortBy ? JSON.parse(req.query.sortBy) : {},
         userId: req.query.userId
     }
-    if (req.query.pageIdx || req.query.pageIdx === 0)
-        bugService.query(filterBy)
-            .then(bugs => res.send(bugs))
+
+    if (req.query.pageIdx !== undefined) {
+        filterBy.pageIdx = +req.query.pageIdx
+    }
+
+    bugService.query(filterBy)
+        .then(bugs => res.send(bugs))
 })
 
 app.get('/api/bug/:bugId', (req, res) => {
