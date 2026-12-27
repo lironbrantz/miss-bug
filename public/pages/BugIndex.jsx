@@ -9,7 +9,7 @@ import { BugSorting } from '../cmps/BugSorting.jsx'
 
 const LABELS = ['critical', 'need-CR', 'dev-branch', 'famous', 'high', 'popular']
 
-export function BugIndex() {
+export function BugIndex({ user }) {
     const [bugs, setBugs] = useState([])
     const [filterBy, setFilterBy] = useState(bugService.getDefaultFilter())
     const [totalPageSize, setTotalPageSize] = useState(null)
@@ -131,7 +131,7 @@ export function BugIndex() {
 
             <header>
                 <h3>Bug List</h3>
-                <button onClick={onAddBug}>Add Bug</button>
+                {user && <button onClick={onAddBug}>Add Bug</button>}
             </header>
 
             <BugList

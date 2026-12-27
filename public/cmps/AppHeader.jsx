@@ -1,12 +1,9 @@
 const { NavLink } = ReactRouterDOM
-const { useState } = React
 
 import { userService } from '../services/user.service.js'
 import { LoginSignup } from './LoginSignup.jsx'
 
-export function AppHeader() {
-    const [user, setUser] = useState(userService.getLoggedinUser())
-
+export function AppHeader({ user, setUser }) {
     function onLogout() {
         userService.logout()
             .then(() => {
