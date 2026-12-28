@@ -20,12 +20,12 @@ export function BugList({ bugs, onRemoveBug, onEditBug, user }) {
                 <section className="actions">
                     <button><Link to={`/bug/${bug._id}`}>Details</Link></button>
 
-                    {canEditBug(bug) && (
-                        <>
-                            <button onClick={() => onEditBug(bug)}>Edit</button>
-                            <button onClick={() => onRemoveBug(bug._id)}>x</button>
-                        </>
-                    )}
+         {canEditBug(bug) && (
+    <React.Fragment>
+        <button onClick={() => onEditBug(bug)}>Edit</button>
+        <button onClick={() => onRemoveBug(bug._id)}>x</button>
+    </React.Fragment>
+)}
                 </section>
             </li>
         ))}
