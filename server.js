@@ -180,4 +180,8 @@ app.post('/api/auth/logout', (req, res) => {
     res.send('Logged out')
 })
 
-app.listen(3030, () => loggerService.info('Server ready at port 3030'))
+const PORT = process.env.PORT || 3030
+
+app.listen(PORT, () => {
+    loggerService.info(`Server ready at port ${PORT}`)
+})

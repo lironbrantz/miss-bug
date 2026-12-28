@@ -2,7 +2,7 @@ import fs from 'fs'
 import { utilService } from './util.service.js'
 import Cryptr from 'cryptr'
 
-const cryptr = new Cryptr('missbug-dev-secret')
+const cryptr = new Cryptr(process.env.SECRET1 || 'missbug-dev-secret')
 const users = utilService.readJsonFile('data/user.json')
 
 export const userService = {
